@@ -1,0 +1,13 @@
+# 本地运行时数据（首次运行后生成，不入库）
+desktop/config.json
+desktop/bridge.log
+__pycache__/
+*.pyc
+
+# Android 签名密钥（绝不入库）与编译产物
+android/wbl-monitor.keystore
+*.apk
+*.apk.idsig
+
+# 打包产物
+*.zip

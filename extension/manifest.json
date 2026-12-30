@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "万宝楼关注页切换助手",
+  "version": "1.1.1",
+  "description": "配合桌面小组件：点击商品时，自动切换当前浏览器里已打开的万宝楼关注页标签并定位到对应页面。只切换标签，不读取账号密码，不做任何购买操作。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://jx3.seasunwbl.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://jx3.seasunwbl.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "万宝楼关注页切换助手（点击切到关注页）",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}
